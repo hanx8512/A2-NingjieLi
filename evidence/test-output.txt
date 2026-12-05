@@ -1,0 +1,8 @@
+PASS: people validation, ID equality, natural ordering and two-field ordering
+PASS: FIFO, capacity, repeat visits, defensive copies and all cycle refusal rules
+PASS: inspection closure, outcome validation, reopening and reusable staff contract
+PASS: key lookup, duplicate IDs, admission totals and distinct visitor counts
+PASS: full UTF-8 persistence, unfinished inspections, malformed records and I/O failures
+PASS: eight concurrent attractions: 2,000 admissions, 250 people, no lost visitors
+PASS: shared counter contention: eight workers and 160,000 exact updates
+All regression checks passed: 75

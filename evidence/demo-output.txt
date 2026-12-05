@@ -1,0 +1,364 @@
+
+================ PART 1: Modelling the park's people ================
+Staff{id=101, name='Jordan Lee', age=28, role='Attraction operator'}
+Staff{id=102, name='Morgan Chen', age=41, role='Safety inspector'}
+Visitors before age ordering: [Visitor{id=201, name='Alex', age=21, ticket='Standard'}, Visitor{id=202, name='Alex', age=17, ticket='VIP'}, Visitor{id=203, name='Blair', age=30, ticket='Standard'}]
+Visitors after age ordering: [Visitor{id=202, name='Alex', age=17, ticket='VIP'}, Visitor{id=201, name='Alex', age=21, ticket='Standard'}, Visitor{id=203, name='Blair', age=30, ticket='Standard'}]
+[CHECK PASSED] natural order is ascending age
+[CHECK PASSED] visitor identity uses ID
+Invalid person rejected: A person's ID must contain digits only.
+[CHECK PASSED] invalid IDs cannot create a person
+
+================ PART 2: Attractions and inspections ================
+[R2 | River Rapids | main] operator assigned: Staff{id=102, name='Morgan Chen', age=41, role='Safety inspector'}
+[R2 | River Rapids | main] operator removed.
+[CHECK PASSED] operator can be removed
+[R2 | River Rapids | main] operator assigned: Staff{id=102, name='Morgan Chen', age=41, role='Safety inspector'}
+[S2 | Bird Show | main] operator assigned: Staff{id=102, name='Morgan Chen', age=41, role='Safety inspector'}
+[R2 | River Rapids | main] inspection started; ride is CLOSED.
+Morgan Chen is inspecting River Rapids; closed during inspection = true
+[R2 | River Rapids | main] inspection finished: Morgan Chen: Passed: restraints and emergency stop checked; ride is OPEN.
+North entrance toilets: inspection started; toilet is CLOSED.
+Morgan Chen is inspecting North entrance toilets; closed during inspection = true
+North entrance toilets: inspection finished: Morgan Chen: Passed: water and hygiene checked; toilet is OPEN.
+[CHECK PASSED] facilities reopen after their inspections
+[CHECK PASSED] ride result is retained
+North entrance toilets: inspection started; toilet is CLOSED.
+North entrance toilets: use refused while closed for inspection.
+[CHECK PASSED] a closed toilet cannot be used
+North entrance toilets: inspection finished: Morgan Chen: follow-up check completed; toilet is OPEN.
+North entrance toilets: facility used.
+[CHECK PASSED] the toilet can be used after inspection
+RIDE{id='R2', name='River Rapids', capacity=2, operator=Staff{id=102, name='Morgan Chen', age=41, role='Safety inspector'}, waiting=0, admissions=0, cycles=0}
+SHOW{id='S2', name='Bird Show', capacity=3, operator=Staff{id=102, name='Morgan Chen', age=41, role='Safety inspector'}, waiting=0, admissions=0, cycles=0}
+Toilet{name='North entrance toilets', closed=false, lastInspection='Morgan Chen: follow-up check completed'}
+
+================ PART 3: The FIFO waiting line ================
+[R3 | Carousel | main] joined queue: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[R3 | Carousel | main] joined queue: Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+[R3 | Carousel | main] joined queue: Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[R3 | Carousel | main] waiting line (3):
+  Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+  Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+  Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[R3 | Carousel | main] taken from front of queue: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[CHECK PASSED] first arrival leaves first
+[R3 | Carousel | main] waiting line (2):
+  Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+  Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[CHECK PASSED] removal reduces the queue size
+[R3 | Carousel | main] taken from front of queue: Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+[R3 | Carousel | main] taken from front of queue: Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[R3 | Carousel | main] cannot take next visitor: queue is empty.
+[CHECK PASSED] empty queue is handled safely
+
+================ PART 4: Visit history and two ordering strategies ================
+[S4 | Magic Show | main] visit recorded: Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[S4 | Magic Show | main] visit recorded: Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+[S4 | Magic Show | main] visit recorded: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[S4 | Magic Show | main] visit recorded: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[S4 | Magic Show | main] history contains visitor 201: true
+[CHECK PASSED] a separate object with the same ID is found
+[S4 | Magic Show | main] history contains visitor 299: false
+[CHECK PASSED] a visitor absent from history is not found
+[S4 | Magic Show | main] recorded admissions = 4
+[CHECK PASSED] repeat visits remain separate admissions
+[S4 | Magic Show | main] history in admission order:
+  Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+  Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+  Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+  Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[S4 | Magic Show | main] history by age:
+  Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+  Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+  Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+  Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[S4 | Magic Show | main] history by name, then ticket type:
+  Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+  Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+  Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+  Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[CHECK PASSED] sorted displays preserve the original history
+
+================ PART 5: Operating rides and shows ================
+[R5 | Coastal Coaster | main] cycle refused: no operator is assigned.
+[CHECK PASSED] ride refuses without an operator
+[R5 | Coastal Coaster | main] operator assigned: Staff{id=105, name='Sam Green', age=32, role='Attraction operator'}
+[R5 | Coastal Coaster | main] cycle refused: queue is empty.
+[CHECK PASSED] ride refuses an empty queue
+[R5 | Coastal Coaster | main] joined queue: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[R5 | Coastal Coaster | main] joined queue: Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+[R5 | Coastal Coaster | main] joined queue: Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+Ride before cycles: RIDE{id='R5', name='Coastal Coaster', capacity=2, operator=Staff{id=105, name='Sam Green', age=32, role='Attraction operator'}, waiting=3, admissions=0, cycles=0}
+[R5 | Coastal Coaster | main] waiting line (3):
+  Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+  Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+  Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[R5 | Coastal Coaster | main] history in admission order:
+  (empty)
+[R5 | Coastal Coaster | main] inspection started; ride is CLOSED.
+[R5 | Coastal Coaster | main] cycle refused: closed for inspection.
+[CHECK PASSED] inspection blocks service without changing the queue or cycle count
+[R5 | Coastal Coaster | main] inspection finished: Sam Green: passed operational check; ride is OPEN.
+[R5 | Coastal Coaster | main] taken from front of queue: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[R5 | Coastal Coaster | main] visit recorded: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[R5 | Coastal Coaster | main] taken from front of queue: Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+[R5 | Coastal Coaster | main] visit recorded: Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+[R5 | Coastal Coaster | main] cycle 1 completed; served 2; waiting 1.
+[CHECK PASSED] ride serves at most its capacity
+[R5 | Coastal Coaster | main] taken from front of queue: Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[R5 | Coastal Coaster | main] visit recorded: Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[R5 | Coastal Coaster | main] cycle 2 completed; served 1; waiting 0.
+[CHECK PASSED] ride serves a final partial batch
+[R5 | Coastal Coaster | main] cycle refused: queue is empty.
+[CHECK PASSED] a refused cycle is not counted
+Ride after cycles: RIDE{id='R5', name='Coastal Coaster', capacity=2, operator=Staff{id=105, name='Sam Green', age=32, role='Attraction operator'}, waiting=0, admissions=3, cycles=2}
+[R5 | Coastal Coaster | main] waiting line (0):
+  (empty)
+[R5 | Coastal Coaster | main] history in admission order:
+  Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+  Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+  Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[S5 | Evening Theatre | main] cycle refused: no operator is assigned.
+[CHECK PASSED] show also needs an operator
+[S5 | Evening Theatre | main] operator assigned: Staff{id=105, name='Sam Green', age=32, role='Attraction operator'}
+Show before cycles: SHOW{id='S5', name='Evening Theatre', capacity=2, operator=Staff{id=105, name='Sam Green', age=32, role='Attraction operator'}, waiting=0, admissions=0, cycles=0}
+[S5 | Evening Theatre | main] waiting line (0):
+  (empty)
+[S5 | Evening Theatre | main] history in admission order:
+  (empty)
+[S5 | Evening Theatre | main] cycle 1 completed; served 0; waiting 0.
+[CHECK PASSED] an empty performance goes ahead and counts as a cycle
+[S5 | Evening Theatre | main] joined queue: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[S5 | Evening Theatre | main] joined queue: Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+[S5 | Evening Theatre | main] joined queue: Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[S5 | Evening Theatre | main] taken from front of queue: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[S5 | Evening Theatre | main] visit recorded: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[S5 | Evening Theatre | main] taken from front of queue: Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+[S5 | Evening Theatre | main] visit recorded: Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+[S5 | Evening Theatre | main] cycle 2 completed; served 2; waiting 1.
+[S5 | Evening Theatre | main] taken from front of queue: Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[S5 | Evening Theatre | main] visit recorded: Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[S5 | Evening Theatre | main] cycle 3 completed; served 1; waiting 0.
+[CHECK PASSED] show respects its audience capacity
+Show after cycles: SHOW{id='S5', name='Evening Theatre', capacity=2, operator=Staff{id=105, name='Sam Green', age=32, role='Attraction operator'}, waiting=0, admissions=3, cycles=3}
+[S5 | Evening Theatre | main] waiting line (0):
+  (empty)
+[S5 | Evening Theatre | main] history in admission order:
+  Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+  Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+  Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+
+================ PART 6: Managing the whole park ================
+[R61 | Big Wheel | main] visit recorded: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+Harbour Adventure Park: registered RIDE R61
+Harbour Adventure Park: registered RIDE R62
+Harbour Adventure Park: registered SHOW S6
+Harbour Adventure Park: lookup S6 -> Sea Life Show
+[CHECK PASSED] ID lookup returns the correct attraction
+Harbour Adventure Park: lookup MISSING -> not found
+[CHECK PASSED] missing attraction lookup is handled
+Harbour Adventure Park: registration refused; duplicate ID R61
+[CHECK PASSED] a duplicate ID cannot overwrite an attraction
+[R61 | Big Wheel | main] operator assigned: Staff{id=106, name='Robin Park', age=35, role='Attraction operator'}
+[R62 | Mini Train | main] operator assigned: Staff{id=106, name='Robin Park', age=35, role='Attraction operator'}
+[S6 | Sea Life Show | main] operator assigned: Staff{id=106, name='Robin Park', age=35, role='Attraction operator'}
+[R61 | Big Wheel | main] joined queue: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[R61 | Big Wheel | main] taken from front of queue: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[R61 | Big Wheel | main] visit recorded: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[R61 | Big Wheel | main] cycle 1 completed; served 1; waiting 0.
+[R61 | Big Wheel | main] joined queue: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[R61 | Big Wheel | main] taken from front of queue: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[R61 | Big Wheel | main] visit recorded: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[R61 | Big Wheel | main] cycle 2 completed; served 1; waiting 0.
+[S6 | Sea Life Show | main] joined queue: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[S6 | Sea Life Show | main] joined queue: Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+[S6 | Sea Life Show | main] taken from front of queue: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[S6 | Sea Life Show | main] visit recorded: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[S6 | Sea Life Show | main] taken from front of queue: Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+[S6 | Sea Life Show | main] visit recorded: Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+[S6 | Sea Life Show | main] cycle 1 completed; served 2; waiting 0.
+[R62 | Mini Train | main] joined queue: Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[R62 | Mini Train | main] taken from front of queue: Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[R62 | Mini Train | main] visit recorded: Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[R62 | Mini Train | main] cycle 1 completed; served 1; waiting 0.
+Attendance report: Harbour Adventure Park
+[R61 | Big Wheel | main] recorded admissions = 3
+[R62 | Mini Train | main] recorded admissions = 1
+[S6 | Sea Life Show | main] recorded admissions = 2
+Total admissions (repeat visits included): 6
+Distinct visitors: 3
+[CHECK PASSED] same person on three cycles counts as three seats
+[CHECK PASSED] park total includes existing and new admissions
+[CHECK PASSED] visitors are deduplicated across the park
+
+================ PART 7: Backing up and restoring the park ================
+Harbour | Adventure 100%: registered RIDE R7
+Harbour | Adventure 100%: registered SHOW S7
+[R7 | River Ride | main] operator assigned: Staff{id=107, name='Jamie Li', age=29, role='Senior operator'}
+[R7 | River Ride | main] joined queue: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[R7 | River Ride | main] joined queue: Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+[R7 | River Ride | main] joined queue: Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[R7 | River Ride | main] taken from front of queue: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[R7 | River Ride | main] visit recorded: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[R7 | River Ride | main] taken from front of queue: Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+[R7 | River Ride | main] visit recorded: Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+[R7 | River Ride | main] cycle 1 completed; served 2; waiting 1.
+Before backup: RIDE{id='R7', name='River Ride', capacity=2, operator=Staff{id=107, name='Jamie Li', age=29, role='Senior operator'}, waiting=1, admissions=2, cycles=1}
+[R7 | River Ride | main] waiting line (1):
+  Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[R7 | River Ride | main] history in admission order:
+  Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+  Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+[S7 | Music Show | main] operator assigned: Staff{id=107, name='Jamie Li', age=29, role='Senior operator'}
+[S7 | Music Show | main] joined queue: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[S7 | Music Show | main] joined queue: Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+[S7 | Music Show | main] joined queue: Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[S7 | Music Show | main] taken from front of queue: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[S7 | Music Show | main] visit recorded: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[S7 | Music Show | main] cycle 1 completed; served 1; waiting 2.
+Before backup: SHOW{id='S7', name='Music Show', capacity=1, operator=Staff{id=107, name='Jamie Li', age=29, role='Senior operator'}, waiting=2, admissions=1, cycles=1}
+[S7 | Music Show | main] waiting line (2):
+  Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+  Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[S7 | Music Show | main] history in admission order:
+  Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[R7 | River Ride | main] inspection started; ride is CLOSED.
+Jamie Li is inspecting River Ride; closed during inspection = true
+[R7 | River Ride | main] inspection finished: Jamie Li: Passed: daily safety check; ride is OPEN.
+[R7 | River Ride | main] inspection started; ride is CLOSED.
+Backup saved: data\park-backup.txt
+[CHECK PASSED] backup succeeds
+[R7 | River Ride | main] inspection state restored; closed = true; result = Jamie Li: Passed: daily safety check
+[R7 | River Ride | main] restored cycle count = 1
+Harbour | Adventure 100%: registered RIDE R7
+Harbour | Adventure 100%: lookup R7 -> River Ride
+[R7 | River Ride | main] operator assigned: Staff{id=107, name='Jamie Li', age=29, role='Senior operator'}
+Harbour | Adventure 100%: lookup R7 -> River Ride
+[R7 | River Ride | main] joined queue: Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+Harbour | Adventure 100%: lookup R7 -> River Ride
+[R7 | River Ride | main] visit recorded: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+Harbour | Adventure 100%: lookup R7 -> River Ride
+[R7 | River Ride | main] visit recorded: Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+[S7 | Music Show | main] restored cycle count = 1
+Harbour | Adventure 100%: registered SHOW S7
+Harbour | Adventure 100%: lookup S7 -> Music Show
+[S7 | Music Show | main] operator assigned: Staff{id=107, name='Jamie Li', age=29, role='Senior operator'}
+Harbour | Adventure 100%: lookup S7 -> Music Show
+[S7 | Music Show | main] joined queue: Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+Harbour | Adventure 100%: lookup S7 -> Music Show
+[S7 | Music Show | main] joined queue: Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+Harbour | Adventure 100%: lookup S7 -> Music Show
+[S7 | Music Show | main] visit recorded: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+Restore completed: data\park-backup.txt; attractions = 2; malformed records skipped = 0
+After restore: RIDE{id='R7', name='River Ride', capacity=2, operator=Staff{id=107, name='Jamie Li', age=29, role='Senior operator'}, waiting=1, admissions=2, cycles=1}
+[R7 | River Ride | main] waiting line (1):
+  Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[R7 | River Ride | main] history in admission order:
+  Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+  Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+After restore: SHOW{id='S7', name='Music Show', capacity=1, operator=Staff{id=107, name='Jamie Li', age=29, role='Senior operator'}, waiting=2, admissions=1, cycles=1}
+[S7 | Music Show | main] waiting line (2):
+  Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+  Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[S7 | Music Show | main] history in admission order:
+  Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+[CHECK PASSED] every persisted field, queue position and history entry matches
+[CHECK PASSED] restored shared counter matches the saved histories
+Harbour | Adventure 100%: lookup R7 -> River Ride
+[R7 | River Ride | main] cycle refused: closed for inspection.
+[CHECK PASSED] an unfinished inspection stays closed after restart
+[R7 | River Ride | main] inspection finished: Jamie Li: resumed inspection completed; ride is OPEN.
+[R7 | River Ride | main] taken from front of queue: Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[R7 | River Ride | main] visit recorded: Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+[R7 | River Ride | main] cycle 2 completed; served 1; waiting 0.
+[CHECK PASSED] restored attractions remain operational
+[R7 | River Ride | main] inspection state restored; closed = true; result = Jamie Li: Passed: daily safety check
+[R7 | River Ride | main] restored cycle count = 1
+Harbour | Adventure 100%: registered RIDE R7
+Restore skipped line 3: Unknown record type: BROKEN RECORD
+Harbour | Adventure 100%: lookup R7 -> River Ride
+Restore skipped line 4: For input string: "not-a-number"
+Harbour | Adventure 100%: lookup UNKNOWN -> not found
+Restore skipped line 5: Unknown attraction ID: UNKNOWN
+Harbour | Adventure 100%: lookup R7 -> River Ride
+[R7 | River Ride | main] operator assigned: Staff{id=107, name='Jamie Li', age=29, role='Senior operator'}
+Harbour | Adventure 100%: lookup R7 -> River Ride
+[R7 | River Ride | main] joined queue: Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+Harbour | Adventure 100%: lookup R7 -> River Ride
+[R7 | River Ride | main] visit recorded: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+Harbour | Adventure 100%: lookup R7 -> River Ride
+[R7 | River Ride | main] visit recorded: Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+[S7 | Music Show | main] restored cycle count = 1
+Harbour | Adventure 100%: registered SHOW S7
+Harbour | Adventure 100%: lookup S7 -> Music Show
+[S7 | Music Show | main] operator assigned: Staff{id=107, name='Jamie Li', age=29, role='Senior operator'}
+Harbour | Adventure 100%: lookup S7 -> Music Show
+[S7 | Music Show | main] joined queue: Visitor{id=202, name='Alex', age=17, ticket='VIP'}
+Harbour | Adventure 100%: lookup S7 -> Music Show
+[S7 | Music Show | main] joined queue: Visitor{id=203, name='Blair', age=30, ticket='Standard'}
+Harbour | Adventure 100%: lookup S7 -> Music Show
+[S7 | Music Show | main] visit recorded: Visitor{id=201, name='Alex', age=21, ticket='Standard'}
+Restore completed: data\park-corrupted.txt; attractions = 2; malformed records skipped = 3
+[CHECK PASSED] valid records after corrupted lines are recovered
+Restore could not read data\missing-246969641011000.txt: data\missing-246969641011000.txt (ϵͳ�Ҳ���ָ�����ļ���); keeping valid data already recovered.
+[CHECK PASSED] a missing file produces an empty park without crashing
+Backup failed for data: data (�ܾ����ʡ�)
+[CHECK PASSED] an unwritable destination is reported safely
+
+================ PART 8: Running attractions concurrently ================
+[R8 | Rapid Coaster | main] operator assigned: Staff{id=108, name='Casey Wood', age=31, role='Attraction operator'}
+[S8 | Live Stage | main] operator assigned: Staff{id=109, name='Drew Hill', age=27, role='Attraction operator'}
+Concurrent Adventure Park: registered RIDE R8
+Concurrent Adventure Park: registered SHOW S8
+[R8 | Rapid Coaster | main] joined queue: Visitor{id=801, name='Guest 1', age=21, ticket='Standard'}
+[R8 | Rapid Coaster | main] joined queue: Visitor{id=802, name='Guest 2', age=22, ticket='Standard'}
+[R8 | Rapid Coaster | main] joined queue: Visitor{id=803, name='Guest 3', age=23, ticket='Standard'}
+[R8 | Rapid Coaster | main] joined queue: Visitor{id=804, name='Guest 4', age=24, ticket='Standard'}
+[R8 | Rapid Coaster | main] joined queue: Visitor{id=805, name='Guest 5', age=25, ticket='Standard'}
+[S8 | Live Stage | main] joined queue: Visitor{id=801, name='Guest 1', age=21, ticket='Standard'}
+[S8 | Live Stage | main] joined queue: Visitor{id=806, name='Guest 6', age=26, ticket='Standard'}
+[S8 | Live Stage | main] joined queue: Visitor{id=807, name='Guest 7', age=27, ticket='Standard'}
+[S8 | Live Stage | main] joined queue: Visitor{id=808, name='Guest 8', age=28, ticket='Standard'}
+Expected admissions: 5 ride + 4 show = 9; distinct visitors = 8.
+pool-1-thread-1 started Rapid Coaster
+pool-1-thread-2 started Live Stage
+[R8 | Rapid Coaster | pool-1-thread-1] taken from front of queue: Visitor{id=801, name='Guest 1', age=21, ticket='Standard'}
+[S8 | Live Stage | pool-1-thread-2] taken from front of queue: Visitor{id=801, name='Guest 1', age=21, ticket='Standard'}
+[R8 | Rapid Coaster | pool-1-thread-1] visit recorded: Visitor{id=801, name='Guest 1', age=21, ticket='Standard'}
+[S8 | Live Stage | pool-1-thread-2] visit recorded: Visitor{id=801, name='Guest 1', age=21, ticket='Standard'}
+[R8 | Rapid Coaster | pool-1-thread-1] taken from front of queue: Visitor{id=802, name='Guest 2', age=22, ticket='Standard'}
+[S8 | Live Stage | pool-1-thread-2] taken from front of queue: Visitor{id=806, name='Guest 6', age=26, ticket='Standard'}
+[R8 | Rapid Coaster | pool-1-thread-1] visit recorded: Visitor{id=802, name='Guest 2', age=22, ticket='Standard'}
+[S8 | Live Stage | pool-1-thread-2] visit recorded: Visitor{id=806, name='Guest 6', age=26, ticket='Standard'}
+[R8 | Rapid Coaster | pool-1-thread-1] cycle 1 completed; served 2; waiting 3.
+[S8 | Live Stage | pool-1-thread-2] taken from front of queue: Visitor{id=807, name='Guest 7', age=27, ticket='Standard'}
+[S8 | Live Stage | pool-1-thread-2] visit recorded: Visitor{id=807, name='Guest 7', age=27, ticket='Standard'}
+[S8 | Live Stage | pool-1-thread-2] cycle 1 completed; served 3; waiting 1.
+[S8 | Live Stage | pool-1-thread-2] taken from front of queue: Visitor{id=808, name='Guest 8', age=28, ticket='Standard'}
+[R8 | Rapid Coaster | pool-1-thread-1] taken from front of queue: Visitor{id=803, name='Guest 3', age=23, ticket='Standard'}
+[S8 | Live Stage | pool-1-thread-2] visit recorded: Visitor{id=808, name='Guest 8', age=28, ticket='Standard'}
+[S8 | Live Stage | pool-1-thread-2] cycle 2 completed; served 1; waiting 0.
+[R8 | Rapid Coaster | pool-1-thread-1] visit recorded: Visitor{id=803, name='Guest 3', age=23, ticket='Standard'}
+[R8 | Rapid Coaster | pool-1-thread-1] taken from front of queue: Visitor{id=804, name='Guest 4', age=24, ticket='Standard'}
+[R8 | Rapid Coaster | pool-1-thread-1] visit recorded: Visitor{id=804, name='Guest 4', age=24, ticket='Standard'}
+[R8 | Rapid Coaster | pool-1-thread-1] cycle 2 completed; served 2; waiting 1.
+[S8 | Live Stage | pool-1-thread-2] cycle 3 completed; served 0; waiting 0.
+[R8 | Rapid Coaster | pool-1-thread-1] taken from front of queue: Visitor{id=805, name='Guest 5', age=25, ticket='Standard'}
+[R8 | Rapid Coaster | pool-1-thread-1] visit recorded: Visitor{id=805, name='Guest 5', age=25, ticket='Standard'}
+[R8 | Rapid Coaster | pool-1-thread-1] cycle 3 completed; served 1; waiting 0.
+pool-1-thread-2 finished Live Stage
+pool-1-thread-1 finished Rapid Coaster
+Concurrent Adventure Park: all workers finished; final total admissions = 9
+[CHECK PASSED] all attraction workers complete successfully
+Attendance report: Concurrent Adventure Park
+[R8 | Rapid Coaster | main] recorded admissions = 5
+[S8 | Live Stage | main] recorded admissions = 4
+Total admissions (repeat visits included): 9
+Distinct visitors: 8
+[CHECK PASSED] synchronised shared total is exactly nine
+[CHECK PASSED] the shared visitor is counted once for distinct people
+[CHECK PASSED] both queues are drained
+[CHECK PASSED] all three cycles run, including the show's empty last performance
+
+All eight parts completed. Demonstration checks passed: 43
